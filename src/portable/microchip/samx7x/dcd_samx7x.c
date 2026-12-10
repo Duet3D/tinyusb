@@ -191,6 +191,8 @@ void dcd_disconnect(uint8_t rhport)
   USB_REG->DEVCTRL |= DEVCTRL_DETACH;
   // Disable the device address
   USB_REG->DEVCTRL &=~(DEVCTRL_ADDEN | DEVCTRL_UADD);
+  // Disable the USB controller, which the DETACH bit description of the datasheet requires after a detach in high-speed mode
+  USB_REG->CTRL &= ~CTRL_USBE;
 }
 
 void dcd_sof_enable(uint8_t rhport, bool en)
